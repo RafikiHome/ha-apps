@@ -1,5 +1,5 @@
 name: "Core Journal Log Counter"
-version: "26.12.26"
+version: "26.12.26.1"
 slug: "core_journal_log_counter"
 description: "Counts Home Assistant Core warnings and errors directly from the Supervisor Core journal."
 url: "https://github.com/RafikiHome/ha-apps"
