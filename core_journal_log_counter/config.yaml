@@ -1,0 +1,36 @@
+name: "Core Journal Log Counter"
+version: "26.12.26"
+slug: "core_journal_log_counter"
+description: "Counts Home Assistant Core warnings and errors directly from the Supervisor Core journal."
+url: "https://github.com/RafikiHome/ha-apps"
+arch:
+  - aarch64
+startup: application
+boot: auto
+init: false
+hassio_api: true
+hassio_role: homeassistant
+homeassistant_api: true
+apparmor: true
+map:
+  - "share:rw"
+options:
+  poll_interval_seconds: 30
+  handshake_poll_seconds: 5
+  log_lines: 20000
+  timezone: "Asia/Dubai"
+  log_verbosity: "INFO"
+  log_format: "json"
+  log_file_path: "/share/estate_logs/estate.ndjson"
+  log_max_bytes: 10485760
+  log_backup_count: 5
+schema:
+  poll_interval_seconds: "int(5,3600)"
+  handshake_poll_seconds: "int(1,60)"
+  log_lines: "int(100,1000000)"
+  timezone: "str"
+  log_verbosity: "list(DEBUG|INFO|WARNING|ERROR|QUIET)"
+  log_format: "list(json|text)"
+  log_file_path: "str"
+  log_max_bytes: "int(65536,104857600)"
+  log_backup_count: "int(1,20)"
