@@ -12,26 +12,36 @@ profile core_journal_log_counter flags=(attach_disconnected,mediate_deleted) {
   /bin/busybox rix,
   /usr/bin/env rix,
 
-  # Python 3 runtime
+  # Python 3 runtime (directory stats plus library/file reads)
+  /usr/local/ r,
+  /usr/local/bin/ r,
   /usr/local/bin/python3* rix,
-  /usr/local/lib/python3*/** mr,
-  /usr/lib/libpython3* mr,
-  /usr/local/lib/libpython3* mr,
-  /usr/local/lib/lib*.so* mr,
-  /usr/lib/python3*/** mr,
-  /lib/ld-musl-*.so.1 mr,
-  /usr/lib/lib*.so* mr,
+  /usr/local/lib/ r,
+  /usr/local/lib/** mr,
+  /usr/lib/ r,
+  /usr/lib/** mr,
+  /lib/ r,
+  /lib/** mr,
   /etc/python* r,
 
+  # TLS certificates
+  /etc/ssl/ r,
+  /etc/ssl/** r,
+  /etc/ca-certificates/ r,
+  /etc/ca-certificates/** r,
+
   # App code
+  /app/ r,
   /app/** r,
 
   # App options
+  /data/ r,
   /data/options.json r,
 
   # Time zone data
   /etc/localtime r,
   /etc/timezone r,
+  /usr/share/zoneinfo/ r,
   /usr/share/zoneinfo/** r,
 
   # Shared estate log folder (map share:rw)
@@ -46,9 +56,14 @@ profile core_journal_log_counter flags=(attach_disconnected,mediate_deleted) {
   /etc/ssl/certs/** r,
 
   # Runtime information read by Python
+  /proc/ r,
   /proc/** r,
+  /sys/devices/system/cpu/ r,
   /sys/devices/system/cpu/** r,
+  /dev/null rw,
   /dev/urandom r,
+  /tmp/ rw,
+  /tmp/** rw,
 
   # Outbound TCP to Supervisor and DNS lookups
   network inet stream,
