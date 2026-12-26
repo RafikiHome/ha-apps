@@ -1,0 +1,28 @@
+configuration:
+  poll_interval_seconds:
+    name: Poll interval (seconds)
+    description: How often the open 6-hour period is recounted from the Core journal.
+  handshake_poll_seconds:
+    name: Handshake poll (seconds)
+    description: How often the period-close handshake request helper is checked.
+  log_lines:
+    name: Journal lines
+    description: Number of most recent Core journal lines read on each recount.
+  timezone:
+    name: Time zone
+    description: Time zone used for the 6-hour period boundaries and log timestamps.
+  log_verbosity:
+    name: Log verbosity
+    description: Minimum level written to the app log (Debug, Info, Warning, Error or Quiet).
+  log_format:
+    name: Log format
+    description: App log format, JSON Lines (json) or human-readable text (text).
+  log_file_path:
+    name: Log file path
+    description: Shared NDJSON log file written in addition to the app log. Leave empty to log to stdout only.
+  log_max_bytes:
+    name: Log file rotation size (bytes)
+    description: The log file rotates when it reaches this size.
+  log_backup_count:
+    name: Rotated log files kept
+    description: Number of rotated log files kept beside the current log file.
